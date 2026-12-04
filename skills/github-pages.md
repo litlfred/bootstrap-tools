@@ -8,6 +8,8 @@ description: >
 tested-by:
   - scripts/pages-status.ts
   - scripts/pages-status.test.ts
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # GitHub Pages' contract

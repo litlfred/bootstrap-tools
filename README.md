@@ -257,6 +257,7 @@ Part of [Bootstrap tools](#readme) 0.1.0, declared as `bootstrap-tools-schemas`,
 | [`graph.feature`](schemas/graph.feature) | bootstrap defines its own terms, and nothing in it points above it |  |
 | [`graph.test.ts`](schemas/graph.test.ts) | bootstrap defines its own terms, and nothing in it points above it (owner, 2026-09-23: "bootstrap = self definitional. |  |
 | [`graph.ts`](schemas/graph.ts) | bootstrap's own terms, and the shape of the file that declares a [Knowledge Graph](https://litlfred.github.io/bootstrap/schemas/#knowledge-graph). |  |
+| [`message.ts`](schemas/message.ts) | The markdown message: the root I/O contract of any skill a person or an agent talks with. |  |
 | [`model-registry.ts`](schemas/model-registry.ts) | Which languages a MODEL is good at, and whether anybody checked. |  |
 | [`release-iri.feature`](schemas/release-iri.feature) | an instance's release addresses, and the sync that keeps literal copies of them at the declared major |  |
 | [`release-iri.test.ts`](schemas/release-iri.test.ts) | A layer's release addresses, and the sync that keeps literal copies of them at the declared major (owner, 2026-10-23, option "B. |  |
