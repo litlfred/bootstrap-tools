@@ -5,6 +5,8 @@ description: >
   and why the bump is computed from a diff of the generated documents rather
   than asserted. Read before changing any Zod that bootstrap's
   `schemas/*.schema.json` are generated from, and before publishing one.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Bootstrap contract semver

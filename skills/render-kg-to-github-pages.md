@@ -6,6 +6,8 @@ description: >
   could not determine) and one message carrying the deployed commit and the
   QA result. The same steps for a staging preview and for a release; only the
   root URL differs.
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Render a Knowledge Graph to GitHub Pages
