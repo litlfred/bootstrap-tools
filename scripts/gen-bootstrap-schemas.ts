@@ -44,8 +44,8 @@
  *   bun run schemas -- --root <dir>    # the bootstrap checkout at <dir>
  */
 import { generatedNote, leadingFrontMatter } from "./generated-by.ts";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 
 import { z } from "zod";
 
@@ -67,6 +67,7 @@ import {
 } from "../schemas/graph.ts";
 import { renderSchemaPage, type PageDocument } from "./bootstrap-schema-page.ts";
 import { ModelRegistrySchema } from "../schemas/model-registry.ts";
+import { MessageSchema } from "../schemas/message.ts";
 import { bootstrapRelease, releaseIri } from "../schemas/release-iri.ts";
 
 import {
@@ -207,6 +208,20 @@ const TARGETS = [
       "A requirements document: a set of requirement statements (by `req:` reference, each with its own decision) at one stage of its life — draft, proposed, approved, planned, in-progress, delivered, accepted, or rejected, cancelled, superseded — with its work plan and the sign-offs that moved it there. A sign-off is a recorded decision: who (kind, id, actor), when, about what, the outcome (approve, amend, reject, defer, cancel), the stage it moves the set to, why, and a link to where it was made. `approved` and `accepted` need a human sign-off; from `planned` on, the set names its work plan; `cancelled` needs a reason. The set's stage and each member's own status are independent.",
     schema: RequirementSetSchema,
     conditionals: REQUIREMENT_SET_JSON_SCHEMA_CONDITIONALS as readonly unknown[],
+    terms: {} as Readonly<Record<string, string>>,
+  },
+  {
+    // The one skill I/O contract bootstrap holds (owner, 2026-12-04: "keep
+    // minimum there"). Every skill a person or an agent talks with starts
+    // here; cat-harness's target, findings and change-set extend it by $ref.
+    // The path follows the shared-contract convention, schemas/skills/shared/.
+    file: "schemas/skills/shared/message.schema.json",
+    id: releaseIri(RELEASE, "schemas/skills/shared/message.schema.json", "agent"),
+    title: "Message",
+    description:
+      "The root I/O contract of a skill a person or an agent talks with: a markdown message, nearly schema-free. Richer contracts extend it by $ref; a system-to-system contract does not use it.",
+    schema: MessageSchema,
+    conditionals: [] as readonly unknown[],
     terms: {} as Readonly<Record<string, string>>,
   },
 ] as const;
@@ -401,6 +416,7 @@ for (const t of outputs) {
     stale++;
     continue;
   }
+  mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, next);
   console.log(`  ✓ ${relative(ROOT, path)}`);
   wrote++;
